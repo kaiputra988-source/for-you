@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🏛️ Museum of Love - Special Exhibition for You 🏛️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            background: #1a1510;
+        }
+
+        /* GET STARTED PAGE */
+        .getstarted-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #2a2218 0%, #0f0c08 100%);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        .getstarted-page.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .getstarted-page::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path fill="none" stroke="%23d4b87a" stroke-width="0.5" d="M10,10 L90,10 M10,30 L90,30 M10,50 L90,50 M10,70 L90,70 M10,90 L90,90 M10,10 L10,90 M30,10 L30,90 M50,10 L50,90 M70,10 L70,90 M90,10 L90,90"/><circle cx="50" cy="50" r="8" fill="none" stroke="%23d4b87a" stroke-width="0.5"/></svg>');
+            background-repeat: repeat;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .getstarted-card {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(20, 16, 12, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 60px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(212, 184, 122, 0.2);
+            border: 1px solid rgba(212, 184, 122, 0.4);
+            animation: fadeInScale 0.8s ease;
+            max-width: 600px;
+            margin: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .getstarted-card .heart-icon {
+            font-size: 5.5rem;
+            color: #d4b87a;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 0 #d4b87a; }
+            50% { transform: scale(1.2); text-shadow: 0 0 30px #d4b87a; }
+        }
+
+        .getstarted-card h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #e8d5c4, #d4b87a, #c4a45a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .getstarted-card p {
+            color: #c4b89a;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .music-preview {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 60px;
+            padding: 0.8rem 1.8rem;
+            margin: 1.2rem 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(212, 184, 122, 0.4);
+        }
+
+        .music-preview i {
+            font-size: 1.5rem;
+            color: #d4b87a;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .music-preview i:hover { transform: scale(1.1); color: #f4d4a8; }
+
+        .music-preview span {
+            color: #e8d5c4;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .btn-getstarted {
+            background: linear-gradient(135deg, #c4a45a, #a8863e);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            margin-top: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            touch-action: manipulation;
+        }
+
+        .btn-getstarted:hover { transform: scale(1.05); background: linear-gradient(135deg, #d4b87a, #b8964a); }
+
+        /* MAIN CONTENT */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease;
+            background: radial-gradient(ellipse at center, #2a2218 0%, #0f0c08 100%);
+            min-height: 100vh;
+        }
+
+        .main-content.show { opacity: 1; }
+
+        .main-content::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.04"><path fill="none" stroke="%23d4b87a" stroke-width="0.5" d="M10,10 L90,10 M10,30 L90,30 M10,50 L90,50 M10,70 L90,70 M10,90 L90,90 M10,10 L10,90 M30,10 L30,90 M50,10 L50,90 M70,10 L70,90 M90,10 L90,90"/><circle cx="50" cy="50" r="6" fill="none" stroke="%23d4b87a" stroke-width="0.5"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .museum-pillar-left, .museum-pillar-right {
+            position: fixed;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, #1a1510, transparent);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .museum-pillar-left { left: 0; border-right: 2px solid rgba(212, 184, 122, 0.3); }
+        .museum-pillar-right { right: 0; border-left: 2px solid rgba(212, 184, 122, 0.3); background: linear-gradient(270deg, #1a1510, transparent); }
+
+        .chandelier {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 90px;
+            background: radial-gradient(ellipse at center, rgba(212, 184, 122, 0.2) 0%, transparent 70%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .chandelier::before {
+            content: '✦ ✦ ✦ ✦ ✦';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4b87a;
+            font-size: 1rem;
+            letter-spacing: 22px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.8rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: rgba(20, 16, 12, 0.6);
+            border-radius: 60px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 184, 122, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212, 184, 122, 0.05), transparent);
+            animation: rotateSlow 30s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero::after {
+            content: '❦ ❦ ❦';
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4b87a;
+            font-size: 0.9rem;
+            letter-spacing: 18px;
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            background: linear-gradient(135deg, #e8d5c4, #d4b87a, #c4a45a, #e8d5c4);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+            animation: shimmerGold 3s linear infinite;
+        }
+
+        @keyframes shimmerGold {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            color: #c4b89a;
+            font-size: 1.5rem;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            margin-top: 0.6rem;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .menu-btn {
+            background: rgba(20, 16, 12, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 184, 122, 0.3);
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #c4b89a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .menu-btn:hover { background: rgba(212, 184, 122, 0.15); transform: translateY(-3px); color: #e8d5c4; }
+        .menu-btn.active { background: linear-gradient(135deg, #c4a45a, #a8863e); color: white; border-color: transparent; }
+        .menu-btn.hidden-menu { display: none; }
+        .menu-btn.visible-menu { display: flex; animation: fadeInMenu 0.5s ease; }
+
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel {
+            display: none;
+            background: rgba(20, 16, 12, 0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 45px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 184, 122, 0.2);
+            animation: fadeScale 0.5s ease;
+        }
+
+        .panel.active-panel { display: block; }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* PUISI */
+        .puisi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-height: 550px;
+            overflow-y: auto;
+            padding: 0.3rem;
+        }
+
+        .puisi-grid::-webkit-scrollbar { width: 8px; }
+        .puisi-grid::-webkit-scrollbar-track { background: rgba(212, 184, 122, 0.1); border-radius: 10px; }
+        .puisi-grid::-webkit-scrollbar-thumb { background: #d4b87a; border-radius: 10px; }
+
+        .puisi-card {
+            background: linear-gradient(135deg, rgba(245, 240, 232, 0.95), rgba(235, 225, 210, 0.9));
+            border-radius: 24px;
+            padding: 1.3rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #4a3520;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 5px solid #d4b87a;
+            position: relative;
+            touch-action: manipulation;
+        }
+
+        .puisi-card::before {
+            content: '⚜️';
+            position: absolute;
+            top: -12px; left: 18px;
+            font-size: 0.9rem;
+            color: #d4b87a;
+            background: rgba(245, 240, 232, 0.9);
+            padding: 0 6px;
+            border-radius: 20px;
+        }
+
+        .puisi-card:hover { transform: scale(1.02); }
+
+        /* GALLERY */
+        .gallery-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #d4b87a;
+            margin-bottom: 1.2rem;
+            letter-spacing: 4px;
+        }
+
+        .gallery-title:before, .gallery-title:after {
+            content: '⚜️';
+            font-size: 1rem;
+            color: #d4b87a;
+            margin: 0 15px;
+        }
+
+        .red-carpet {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #8b0000, #cc3333, #ff6666, #cc3333, #8b0000);
+            margin-bottom: 1.2rem;
+            border-radius: 4px;
+        }
+
+        .museum-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.2rem;
+            padding: 1.2rem;
+            background: rgba(15, 12, 9, 0.5);
+            border-radius: 30px;
+        }
+
+        .museum-frame {
+            background: linear-gradient(145deg, #c4a45a, #a8863e);
+            padding: 8px 8px 16px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            touch-action: manipulation;
+        }
+
+        .museum-frame:hover { transform: translateY(-6px) scale(1.02); }
+
+        .museum-inner {
+            background: #f5f0e8;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #d4b87a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .museum-inner img {
+            width: 100%;
+            height: auto;
+            max-height: 150px;
+            object-fit: contain;
+            border-radius: 5px;
+            background: #f5f0e8;
+        }
+
+        .museum-label {
+            text-align: center;
+            margin-top: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.8rem;
+            color: #e8d5c4;
+        }
+
+        /* TEKA-TEKI */
+        .puzzles-wrapper { perspective: 1000px; }
+
+        .puzzle-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .puzzle-card {
+            background: linear-gradient(135deg, rgba(30, 25, 20, 0.9), rgba(20, 16, 12, 0.85));
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 1.5rem;
+            border: 1px solid rgba(212, 184, 122, 0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: visible; /* PERBAIKAN: ubah dari hidden ke visible */
+        }
+
+        .puzzle-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212,184,122,0.08), transparent);
+            animation: rotateSlow 20s linear infinite;
+            pointer-events: none; /* PERBAIKAN: agar tidak menghalangi klik */
+            z-index: 0;
+        }
+
+        .puzzle-card.solved {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, rgba(40, 55, 40, 0.9), rgba(30, 45, 30, 0.85));
+        }
+
+        .puzzle-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .puzzle-number {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #c4a45a, #a8863e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .puzzle-icon {
+            font-size: 2rem;
+            color: #d4b87a;
+        }
+
+        .puzzle-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #e8d5c4;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .puzzle-input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2; /* PERBAIKAN: z-index lebih tinggi dari ::before */
+        }
+
+        /* PERBAIKAN UTAMA: Input bisa diketik di HP */
+        .puzzle-input-group input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 184, 122, 0.5);
+            background: rgba(255,255,255,0.15);
+            color: #e8d5c4;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            z-index: 3;
+            touch-action: manipulation;
+            cursor: text;
+            /* PERBAIKAN: pastikan input bisa disentuh */
+            pointer-events: auto !important;
+        }
+
+        .puzzle-input-group input:focus {
+            outline: none;
+            border-color: #d4b87a;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 0 0 2px rgba(212, 184, 122, 0.3);
+        }
+
+        .puzzle-input-group input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* PERBAIKAN UTAMA: Tombol bisa ditekan di HP */
+        .btn-jawab {
+            background: linear-gradient(135deg, #c4a45a, #a8863e);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+            position: relative;
+            z-index: 3;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            min-height: 44px; /* minimum touch target */
+            min-width: 44px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-jawab:hover { transform: scale(1.02); background: linear-gradient(135deg, #d4b87a, #b8964a); }
+        .btn-jawab:active { transform: scale(0.97); }
+        .btn-jawab:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .puzzle-status {
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .puzzle-status i { font-size: 1rem; }
+        .puzzle-status.solved { color: #88ff88; }
+        .puzzle-status.unsolved { color: #ffaa66; }
+
+        .puzzle-lock-msg {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 50px;
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #d4b87a;
+        }
+
+        /* SURAT */
+        .letter-reveal {
+            margin-top: 1rem;
+            animation: slideUpFade 0.8s ease-out;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .love-letter-card {
+            background: linear-gradient(145deg, #fffef8, #fef5e8);
+            border-radius: 45px;
+            padding: 2rem;
+            border: 2px solid #d4b87a;
+            position: relative;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+
+        .love-letter-card::before {
+            content: '❦';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.8rem;
+            color: #d4b87a;
+            background: #fef5e8;
+            padding: 0 15px;
+            border-radius: 30px;
+        }
+
+        .letter-title {
+            font-size: 2rem;
+            font-family: 'Great Vibes', cursive;
+            background: linear-gradient(135deg, #a8863e, #c4a45a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #4a3520;
+            padding: 1rem;
+            background: rgba(212, 184, 122, 0.05);
+            border-radius: 25px;
+            margin: 1rem 0;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            color: #a8863e;
+            margin-top: 1rem;
+        }
+
+        .action-buttons-letter {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn-terima {
+            background: linear-gradient(135deg, #c4a45a, #a8863e);
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-terima:hover { transform: scale(1.03); }
+        .btn-terima:active { transform: scale(0.97); }
+
+        /* PERBAIKAN: Tombol "Tidak" pakai position fixed agar tidak hilang keluar layar */
+        .btn-tidak {
+            background: rgba(200, 180, 140, 0.8);
+            border: 1px solid rgba(139, 105, 27, 0.3);
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #4a3520;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LOVE CARD */
+        .lovecard-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .love-card {
+            max-width: 600px;
+            width: 100%;
+            background: linear-gradient(145deg, #fffef8, #fef5e8);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 3px solid #d4b87a;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .love-card:hover { transform: translateY(-8px); }
+
+        .love-card::before {
+            content: '✦';
+            position: absolute;
+            top: 25px; left: 25px;
+            font-size: 2.5rem;
+            opacity: 0.2;
+            color: #d4b87a;
+        }
+
+        .love-card::after {
+            content: '✦';
+            position: absolute;
+            bottom: 25px; right: 25px;
+            font-size: 2.5rem;
+            opacity: 0.2;
+            color: #d4b87a;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #c4a45a, #a8863e, #c4a45a);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+            animation: rotateGlow 12s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .card-header h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            letter-spacing: 3px;
+        }
+
+        .card-header h3 i { margin: 0 10px; font-size: 1.6rem; color: #ffd700; }
+
+        .card-body { padding: 30px; text-align: center; }
+
+        .couple-photos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 35px;
+            margin-bottom: 25px;
+            flex-wrap: nowrap;
+        }
+
+        .photo-item {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+
+        .photo-item .crown {
+            font-size: 2.2rem;
+            margin-bottom: -10px;
+            animation: crownFloat 2.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .photo-item img {
+            width: 160px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #d4b87a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            background: white;
+        }
+
+        .photo-item img:hover { transform: scale(1.05); border-color: #ffd700; }
+
+        .photo-item .name {
+            font-size: 1.1rem;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #a8863e;
+            background: rgba(212, 184, 122, 0.2);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        .heart-divider {
+            font-size: 3rem;
+            color: #ff3366;
+            animation: pulseRedHeart 1.2s ease-in-out infinite;
+            text-shadow: 0 0 5px #ff3366;
+        }
+
+        @keyframes pulseRedHeart {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 0 #ff3366; }
+            50% { transform: scale(1.2); text-shadow: 0 0 15px #ff3366; }
+        }
+
+        .status-badge {
+            background: linear-gradient(135deg, #c4a45a, #a8863e);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-badge span { font-size: 1.1rem; font-weight: bold; color: white; letter-spacing: 3px; }
+
+        .card-message {
+            font-size: 2rem;
+            color: #5a3a2a;
+            padding: 18px;
+            background: rgba(212, 184, 122, 0.1);
+            border-radius: 30px;
+            border: 1px solid #d4b87a;
+            margin: 20px 0;
+            line-height: 1.8;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        .card-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: #a8863e;
+            border-top: 2px solid #d4b87a;
+            padding-top: 15px;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .card-id {
+            font-size: 0.75rem;
+            color: #a8863e;
+            margin-top: 18px;
+            font-family: monospace;
+            background: #f5f0e8;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 30px;
+            letter-spacing: 2px;
+            border: 1px solid #d4b87a;
+        }
+
+        /* TIME CAPSULE */
+        .timecapsule-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .capsule {
+            max-width: 900px;
+            width: 100%;
+            background: linear-gradient(145deg, #2a2218, #1f1a12);
+            border-radius: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 184, 122, 0.1);
+            border: 1px solid rgba(212, 184, 122, 0.4);
+            overflow: hidden;
+        }
+
+        .capsule-header { background: linear-gradient(135deg, #c4a45a, #a8863e); padding: 1.5rem; text-align: center; }
+        .capsule-header h3 { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: white; }
+
+        .capsule-header .capsule-icon {
+            font-size: 1.6rem;
+            margin: 0 10px;
+            display: inline-block;
+            animation: rotateCapsule 3s ease-in-out infinite;
+        }
+
+        @keyframes rotateCapsule {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(12deg); }
+        }
+
+        .capsule-body {
+            padding: 2rem;
+            max-height: 550px;
+            overflow-y: auto;
+        }
+
+        .capsule-body::-webkit-scrollbar { width: 6px; }
+        .capsule-body::-webkit-scrollbar-track { background: rgba(212, 184, 122, 0.1); }
+        .capsule-body::-webkit-scrollbar-thumb { background: #d4b87a; }
+
+        .message-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+
+        .capsule-message {
+            background: rgba(245, 240, 232, 0.1);
+            border-radius: 25px;
+            padding: 1.3rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(212, 184, 122, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .capsule-message:hover { background: rgba(212, 184, 122, 0.2); transform: translateY(-5px); }
+        .capsule-message .msg-icon { font-size: 2rem; color: #d4b87a; margin-bottom: 0.8rem; }
+        .capsule-message .msg-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #e8d5c4; margin-bottom: 0.5rem; }
+        .capsule-message .msg-text { font-family: 'Cormorant Garamond', serif; font-size: 0.9rem; color: #c4b89a; line-height: 1.6; }
+        .capsule-message .msg-date { font-size: 0.75rem; color: #c4a45a; margin-top: 0.8rem; font-style: italic; }
+
+        .future-letter {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, rgba(212, 184, 122, 0.15), rgba(212, 184, 122, 0.05));
+            border-radius: 35px;
+            padding: 1.5rem;
+            border: 2px dashed #d4b87a;
+            text-align: center;
+        }
+
+        .future-letter i { font-size: 2rem; color: #d4b87a; margin-bottom: 0.8rem; }
+        .future-letter h4 { font-family: 'Playfair Display', serif; color: #e8d5c4; margin-bottom: 0.8rem; font-size: 1.2rem; }
+        .future-letter p { font-family: 'Cormorant Garamond', serif; color: #c4b89a; font-size: 0.9rem; line-height: 1.7; }
+
+        .year-marker {
+            text-align: center;
+            margin-top: 1rem;
+            color: #d4b87a;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .toast-notif {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(20, 16, 12, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 25px;
+            border-radius: 60px;
+            color: #d4b87a;
+            font-weight: 600;
+            z-index: 99999;
+            font-size: 0.9rem;
+            border-left: 5px solid #d4b87a;
+            animation: slideUp 0.4s ease;
+            white-space: nowrap;
+            max-width: 90vw;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(30px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(20, 16, 12, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            z-index: 1001;
+            cursor: pointer;
+            color: #d4b87a;
+            border: 1px solid rgba(212, 184, 122, 0.4);
+            transition: all 0.3s;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .music-control:hover { transform: scale(1.03); background: rgba(212, 184, 122, 0.15); }
+
+        footer {
+            text-align: center;
+            margin-top: 1.8rem;
+            color: #8b7a5a;
+            font-size: 0.7rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .floating-heart {
+            position: fixed;
+            font-size: 0.9rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUp 8s linear forwards;
+            opacity: 0.3;
+            color: #d4b87a;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.3) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-20vh) scale(1.2) rotate(360deg); opacity: 0; }
+        }
+
+        /* ============================================================
+           MOBILE RESPONSIVE — semua perbaikan khusus HP di sini
+        ============================================================ */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 0.85rem; }
+            .hero { padding: 1rem; margin-bottom: 1rem; }
+            .container { padding: 0.8rem; }
+            .menu-tabs { gap: 0.6rem; margin-bottom: 1rem; }
+            .menu-btn { padding: 0.4rem 1rem; font-size: 0.7rem; gap: 5px; }
+            .panel { padding: 0.8rem; border-radius: 25px; }
+
+            .puisi-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; max-height: 450px; }
+            .puisi-card { padding: 0.8rem; font-size: 0.75rem; }
+
+            .museum-wall { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.8rem; padding: 0.5rem; }
+            .museum-inner img { max-height: 100px; }
+            .museum-label { font-size: 0.65rem; }
+            .gallery-title { font-size: 1.1rem; }
+            .gallery-title:before, .gallery-title:after { font-size: 0.7rem; margin: 0 6px; }
+            .red-carpet { height: 4px; margin-bottom: 0.8rem; }
+
+            /* PERBAIKAN MOBILE TEKA-TEKI */
+            .puzzle-question { font-size: 0.9rem; }
+            .puzzle-number { width: 35px; height: 35px; font-size: 1rem; }
+            .puzzle-icon { font-size: 1.3rem; }
+            .puzzle-header { gap: 10px; margin-bottom: 10px; }
+            .puzzle-card { padding: 1rem; margin-bottom: 1rem; overflow: visible; }
+            .puzzle-card::before { display: none; } /* nonaktifkan pseudo di mobile agar tidak menghalangi */
+            .puzzle-input-group { flex-direction: column; gap: 8px; }
+            .puzzle-input-group input {
+                padding: 12px 16px;
+                font-size: 16px; /* KRITIS: agar iOS tidak zoom saat fokus */
+                width: 100%;
+                border-radius: 15px;
+            }
+            .btn-jawab {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+                border-radius: 15px;
+            }
+            .puzzle-status { font-size: 0.7rem; }
+            .puzzle-lock-msg { font-size: 0.75rem; padding: 10px; }
+
+            /* SURAT */
+            .love-letter-card { padding: 1rem; }
+            .letter-title { font-size: 1.3rem; }
+            .letter-body { font-size: 0.85rem; padding: 0.5rem; }
+            .letter-signature { font-size: 1rem; }
+            .action-buttons-letter { gap: 1rem; margin-top: 1rem; flex-direction: column; align-items: center; }
+            .btn-terima, .btn-tidak { padding: 12px 30px; font-size: 0.9rem; width: auto; }
+            .btn-tidak { position: relative !important; transform: none !important; } /* reset transform di mobile */
+
+            /* COUPLE CARD */
+            .couple-photos { gap: 15px; flex-wrap: wrap; }
+            .photo-item img { width: 100px; height: 100px; }
+            .photo-item .crown { font-size: 1.3rem; }
+            .photo-item .name { font-size: 0.65rem; padding: 3px 10px; margin-top: 8px; }
+            .heart-divider { font-size: 1.8rem; }
+            .card-header h3 { font-size: 1.2rem; }
+            .card-header h3 i { font-size: 1rem; margin: 0 5px; }
+            .card-header { padding: 15px; }
+            .card-body { padding: 15px; }
+            .status-badge { padding: 5px 15px; margin: 10px 0; }
+            .status-badge span { font-size: 0.7rem; letter-spacing: 1px; }
+            .card-message { font-size: 0.85rem; padding: 10px; margin: 12px 0; }
+            .card-signature { font-size: 1rem; padding-top: 10px; }
+            .card-id { font-size: 0.55rem; padding: 4px 12px; margin-top: 12px; }
+
+            /* TIME CAPSULE */
+            .capsule-header { padding: 1rem; }
+            .capsule-header h3 { font-size: 1.1rem; }
+            .capsule-header .capsule-icon { font-size: 1.2rem; margin: 0 5px; }
+            .capsule-body { padding: 1rem; max-height: 450px; }
+            .message-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+            .capsule-message { padding: 0.8rem; }
+            .capsule-message .msg-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+            .capsule-message .msg-title { font-size: 0.9rem; }
+            .capsule-message .msg-text { font-size: 0.75rem; }
+            .capsule-message .msg-date { font-size: 0.65rem; margin-top: 0.5rem; }
+            .future-letter { padding: 0.8rem; margin-top: 1rem; }
+            .future-letter i { font-size: 1.3rem; margin-bottom: 0.5rem; }
+            .future-letter h4 { font-size: 0.9rem; margin-bottom: 0.5rem; }
+            .future-letter p { font-size: 0.7rem; }
+            .year-marker { font-size: 0.65rem; margin-top: 0.5rem; }
+
+            /* MISC */
+            .music-control { bottom: 10px; right: 10px; padding: 6px 12px; font-size: 0.7rem; }
+            .toast-notif { bottom: 60px; padding: 8px 16px; font-size: 0.7rem; }
+            footer { margin-top: 1rem; font-size: 0.55rem; }
+            .museum-pillar-left, .museum-pillar-right { width: 25px; }
+            .chandelier { width: 200px; height: 50px; }
+            .chandelier::before { font-size: 0.6rem; letter-spacing: 12px; top: 8px; content: '✦ ✦ ✦'; }
+            .love-card { max-width: 100%; }
+            .floating-heart { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="museum-pillar-left"></div>
+<div class="museum-pillar-right"></div>
+<div class="chandelier"></div>
+
+<!-- GET STARTED PAGE -->
+<div class="getstarted-page" id="getstartedPage">
+    <div class="getstarted-card">
+        <div class="heart-icon"><i class="fas fa-heart"></i></div>
+        <h1>🏛️ MUSEUM OF LOVE</h1>
+        <p>Sebuah galeri istimewa yang didedikasikan untukmu...</p>
+        <div class="music-preview">
+            <i class="fas fa-play-circle" id="previewPlayBtn"></i>
+            <i class="fas fa-pause-circle" id="previewPauseBtn" style="display: none;"></i>
+            <span>🎵 Bruno Mars - Just the Way You Are</span>
+        </div>
+        <button class="btn-getstarted" id="getStartedBtn"><i class="fas fa-ticket-alt"></i> Masuk ke Galeri</button>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+    <div id="floating-hearts-container"></div>
+
+    <audio id="bgMusic" loop preload="auto" style="display: none;">
+        <source src="Bruno Mars - Risk It All [Official Music Video].mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🏛️ MUSEUM OF LOVE</h1>
+            <p>Special Exhibition | "The Most Beautiful Soul"</p>
+        </div>
+
+        <div class="menu-tabs" id="menuTabs">
+            <button class="menu-btn active" data-tab="puisi"><i class="fas fa-feather-alt"></i> Poetry</button>
+            <button class="menu-btn" data-tab="foto"><i class="fas fa-images"></i> Gallery</button>
+            <button class="menu-btn" data-tab="surat"><i class="fas fa-envelope"></i> Love Letter</button>
+            <button class="menu-btn hidden-menu" data-tab="lovecard" id="lovecardMenuBtn"><i class="fas fa-id-card"></i> Couple Card</button>
+            <button class="menu-btn hidden-menu" data-tab="timecapsule" id="timecapsuleMenuBtn"><i class="fas fa-hourglass-half"></i> Time Capsule</button>
+        </div>
+
+        <!-- Panel PUISI -->
+        <div id="puisiPanel" class="panel active-panel">
+            <div class="puisi-grid" id="puisiGrid"></div>
+        </div>
+
+        <!-- Panel FOTO -->
+        <div id="fotoPanel" class="panel">
+            <div class="museum-gallery">
+                <div class="gallery-title">PERMANENT COLLECTION</div>
+                <div class="red-carpet"></div>
+                <div class="museum-wall" id="museumWall"></div>
+            </div>
+        </div>
+
+        <!-- Panel SURAT -->
+        <div id="suratPanel" class="panel">
+            <div id="puzzlesArea" class="puzzles-wrapper">
+                <div class="puzzle-container" id="puzzleContainer">
+
+                    <!-- Puzzle 1 -->
+                    <div class="puzzle-card" id="puzzle1Card">
+                        <div class="puzzle-header">
+                            <div class="puzzle-number">1</div>
+                            <div class="puzzle-icon"><i class="fas fa-heart"></i></div>
+                        </div>
+                        <div class="puzzle-question">🔐 Aku selalu bersamamu siang dan malam, aku bisa berbicara tapi tidak punya mulut. Aku adalah perasaan yang membuatmu bahagia. Siapakah aku?</div>
+                        <div class="puzzle-input-group">
+                            <input type="text" id="puzzle1Input" placeholder="Tulis jawabanmu..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button class="btn-jawab" id="btn-puzzle-1" type="button"><i class="fas fa-check"></i> Jawab</button>
+                        </div>
+                        <div class="puzzle-status unsolved" id="puzzle1Status">
+                            <i class="fas fa-lock"></i> <span>Belum terjawab</span>
+                        </div>
+                    </div>
+
+                    <!-- Puzzle 2 -->
+                    <div class="puzzle-card" id="puzzle2Card">
+                        <div class="puzzle-header">
+                            <div class="puzzle-number">2</div>
+                            <div class="puzzle-icon"><i class="fas fa-hand-peace"></i></div>
+                        </div>
+                        <div class="puzzle-question">🔐 Apa yang bisa kamu pegang tapi tidak bisa kamu sentuh? Sesuatu yang kamu ucapkan saat berjanji.</div>
+                        <div class="puzzle-input-group">
+                            <input type="text" id="puzzle2Input" placeholder="Tulis jawabanmu..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button class="btn-jawab" id="btn-puzzle-2" type="button"><i class="fas fa-check"></i> Jawab</button>
+                        </div>
+                        <div class="puzzle-status unsolved" id="puzzle2Status">
+                            <i class="fas fa-lock"></i> <span>Belum terjawab</span>
+                        </div>
+                    </div>
+
+                    <!-- Puzzle 3 -->
+                    <div class="puzzle-card" id="puzzle3Card">
+                        <div class="puzzle-header">
+                            <div class="puzzle-number">3</div>
+                            <div class="puzzle-icon"><i class="fas fa-tag"></i></div>
+                        </div>
+                        <div class="puzzle-question">🔐 Dua angka saksi dari takdir indah kita.
+                            Angka pertama: hari dimana aku memulai napas pertamaku di dunia.
+                            Angka kedua: hari dimana malaikat terindah mulai menyinari bumi.
+                            Sebutkan kedua angka itu!</div>
+                        <div class="puzzle-input-group">
+                            <input type="text" id="puzzle3Input" placeholder="Tulis jawabanmu..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+                            <button class="btn-jawab" id="btn-puzzle-3" type="button"><i class="fas fa-check"></i> Jawab</button>
+                        </div>
+                        <div class="puzzle-status unsolved" id="puzzle3Status">
+                            <i class="fas fa-lock"></i> <span>Belum terjawab</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="puzzle-lock-msg" id="puzzleLockMsg">
+                    <i class="fas fa-lock"></i> Selesaikan 3 teka-teki di atas untuk membuka surat cinta spesial!
+                </div>
+            </div>
+
+            <div id="letterArea" style="display: none;">
+                <div class="letter-reveal">
+                    <div class="love-letter-card">
+                        <div class="letter-title">💌 A Letter From My Heart 💌</div>
+                        <div class="letter-body">
+                            <i class="fas fa-heart" style="float:left; margin-right:12px; font-size:1rem; color:#a8863e;"></i>
+                            <span style="font-size:1rem; font-weight:600;">Untuk Cinta Sejatiku yang Jauh di Sana,</span>
+                            <br><br>
+                            Mereka bilang jarak itu menyakitkan. Dan benar rasanya.
+                            Karena setiap malam, aku tertidur hanya dengan menatap fotomu, bukan wajah aslimu.
+                            Setiap pagi, yang kudengar hanya suaramu dari rekaman, bukan dari samping bantal.
+                            Tapi mereka lupa mengatakan satu hal: bahwa jarak juga mengajarkan arti kesetiaan.
+                            Jarak mengajariku untuk tidak mudah menyerah hanya karena tidak bisa bersentuhan.
+                            Jarak mengajariku bahwa cinta sejati tidak butuh tatapan mata langsung — karena hatiku sudah cukup melihatmu setiap saat.
+                            Setiap rindu yang tidak terucap, setiap malam yang terasa terlalu panjang, setiap air mata yang jatuh karena kangen — semuanya aku simpan rapi.
+                            Bukan untuk disesali, tapi untuk dijadikan hadiah saat kita bertemu nanti.
+                            Karena aku tahu, suatu hari nanti, semua penantian ini akan terbayarkan dengan satu pelukan yang membuat semua lelah hilang.
+                            <br><br>
+                            <strong style="color:#a8863e;">"Bahwa aku tidak akan pernah membiarkan jarak mengubah rasaku padamu. Aku akan tetap di sini, setia menunggu, setia menyayangi, setia memperjuangkanmu — bahkan saat kamu tidak melihatnya."</strong>
+                            <br><br>
+                            Jadi, di tengah jarak yang membentang ini, aku tetap berdiri teguh.
+                            Bukan karena aku kuat, tapi karena kamu adalah tujuan yang layak aku perjuangkan.
+                            <br><br>
+                            <strong style="color:#a8863e; font-size:1.1rem;">"Maukah kamu menjadi alasan aku terus berjalan, meski jalannya terjal, dan membiarkanku menjadikan setiap rindu ini sebagai bukti bahwa aku sungguh mencintaimu?"</strong>
+                        </div>
+                        <div class="letter-signature">— Alvian Kai Putratama</div>
+                        <div class="action-buttons-letter">
+                            <button id="terimaBtn" class="btn-terima" type="button"><i class="fas fa-check-circle"></i> Iya, Aku Mau!</button>
+                            <button id="tidakBtn" class="btn-tidak" type="button"><i class="fas fa-times-circle"></i> Tidak</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel LOVE CARD -->
+        <div id="lovecardPanel" class="panel">
+            <div class="lovecard-container">
+                <div class="love-card" id="loveCard">
+                    <div class="card-header">
+                        <h3><i class="fas fa-crown"></i> ROYAL COUPLE CARD <i class="fas fa-crown"></i></h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="couple-photos">
+                            <div class="photo-item">
+                                <div class="crown">👑</div>
+                                <img src="e.png" alt="Foto Kamu" id="myPhoto">
+                                <div class="name">💙 ALVIAN KAI PUTRATAMA</div>
+                            </div>
+                            <div class="heart-divider"><i class="fas fa-heart"></i></div>
+                            <div class="photo-item">
+                                <div class="crown">👑</div>
+                                <img src="WhatsApp Image 2026-04-17 at 22.05.37.jpeg" alt="Foto Dia" id="herPhoto">
+                                <div class="name">💗 CUT ANDRA SUMARDI</div>
+                            </div>
+                        </div>
+                        <div class="status-badge">
+                            <span>✨ OFFICIALLY TOGETHER ✨</span>
+                        </div>
+                        <div class="card-message">
+                            💍 "I Love You Forever & Always." 💍
+                        </div>
+                        <div class="card-signature">~ Forever & Always, With All My Heart ~</div>
+                        <div class="card-id">❤️ COUPLE ID: LV-2026-0426 | ROYAL EDITION ❤️</div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:0.8rem; color:#d4b87a; font-size:0.8rem;">✨ Kartu cinta royal untuk kita berdua ✨</p>
+        </div>
+
+        <!-- Panel TIME CAPSULE -->
+        <div id="timecapsulePanel" class="panel">
+            <div class="timecapsule-container">
+                <div class="capsule">
+                    <div class="capsule-header">
+                        <h3><span class="capsule-icon">⌛</span> Time Capsule of Our Love <span class="capsule-icon">📦</span></h3>
+                    </div>
+                    <div class="capsule-body">
+                        <div class="message-grid" id="capsuleGrid"></div>
+                        <div class="future-letter" id="futureLetter"></div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:0.8rem; color:#d4b87a; font-size:0.8rem;">✨ Pesan-pesan cinta yang tersimpan abadi dalam waktu ✨</p>
+        </div>
+
+        <footer>✨ Museum of Love | Special Exhibition for the Most Beautiful Soul ✨</footer>
+    </div>
+
+    <div class="music-control" id="musicControlBtn">
+        <i class="fas fa-music"></i> <span id="musicStatus">🎵 Bruno Mars</span>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+<script>
+/* =============================================================
+   UTILITY: showToast
+============================================================= */
+function showToast(msg, duration) {
+    duration = duration || 3000;
+    var exist = document.querySelector('.toast-notif');
+    if (exist) exist.remove();
+    var toast = document.createElement('div');
+    toast.className = 'toast-notif';
+    toast.innerHTML = '<i class="fas fa-heart"></i> ' + msg;
+    document.body.appendChild(toast);
+    setTimeout(function() {
+        toast.style.opacity = '0';
+        setTimeout(function() { toast.remove(); }, 400);
+    }, duration);
+}
+
+/* =============================================================
+   PUISI
+============================================================= */
+var puisiList = [
+    "🌸 \"Cintaku padamu seperti nafas, tak terlihat tapi selalu ada.\"",
+    "🌹 \"Jika kau adalah senja, aku ingin jadi langit yang terus memelukmu.\"",
+    "💖 \"Senyummu adalah alasan aku percaya pada keajaiban.\"",
+    "🍫 \"Kau lebih manis dari coklat, lebih hangat dari pelukan.\"",
+    "✨ \"Setiap malam, bintang bertanya kenapa aku bahagia? Karena namamu.\"",
+    "💕 \"Pelukmu adalah rumah pulang yang selalu kurindukan.\"",
+    "🌙 \"Bulan dan bintang saksi, aku jatuh cinta padamu selamanya.\"",
+    "🎀 \"Kamu bukan hanya pacarku, tapi takdir terindah.\"",
+    "💗 \"Detak jantungku berirama namamu setiap waktu.\"",
+    "⭐ \"Bersamamu, dunia terasa lebih indah dari mimpi.\"",
+    "🌺 \"Matamu adalah lautan tempat aku ingin tenggelam selamanya.\"",
+    "💐 \"Setiap pagi, senyummu adalah matahariku.\"",
+    "🦋 \"Kamu adalah kupu-kupu yang membuat taman hatiku mekar.\"",
+    "🌊 \"Cintaku padamu seluas samudra, tak bertepi dan dalam.\"",
+    "🔥 \"Kamu adalah api yang menghangatkan malam-malamku yang dingin.\"",
+    "🍃 \"Bersamamu, angin pun terasa membawa kabar bahagia.\"",
+    "🌈 \"Kamu adalah pelangi setelah badai dalam hidupku.\"",
+    "🎵 \"Setiap nada cinta tercipta karena inspirasimu.\"",
+    "📖 \"Kisah cinta kita adalah novel terbaik yang tak ingin kuakhiri.\"",
+    "🎨 \"Kamu adalah warna dalam kanvas hidupku yang tadinya kelabu.\"",
+    "💎 \"Kamu lebih berharga dari permata apapun di dunia.\"",
+    "🌟 \"Bintang di langit itupun kalah terang dengan senyummu.\"",
+    "🌻 \"Bersamamu, aku merasa seperti bunga yang selalu bersinar.\"",
+    "🍀 \"Kamu adalah keberuntungan terbesar dalam hidupku.\"",
+    "💌 \"Setiap surat cinta yang kutulis selalu bertujuan padamu.\"",
+    "🎁 \"Kamu adalah hadiah terindah yang tak pernah aku minta, tapi selalu kuharap.\"",
+    "🏠 \"Rumah bukanlah tempat, melainkan berada di sisimu.\"",
+    "⏰ \"Waktu terasa berhenti saat aku menatap matamu.\"",
+    "🌌 \"Di antara miliaran bintang, kamu adalah yang paling bersinar untukku.\"",
+    "🍂 \"Daun berguguran pun mengingatkanku pada keindahan bersamamu.\"",
+    "❄️ \"Bersamamu, musim dingin terasa sehangat musim semi.\"",
+    "☀️ \"Kamu adalah sinar mentari yang menyinari setiap sudut gelap hatiku.\"",
+    "🌙 \"Bulan tersenyum melihat kita berdua yang saling mencintai.\"",
+    "🎭 \"Di panggung kehidupan, aku ingin selalu berduet denganmu.\"",
+    "🏆 \"Kamu adalah hadiah terbesar yang pernah Tuhan berikan padaku.\"",
+    "🔗 \"Cinta kita adalah rantai yang tak akan pernah putus.\"",
+    "📸 \"Setiap momen bersamamu adalah foto abadi di memoriku.\"",
+    "🎪 \"Bersamamu, hidup terasa seperti sirkus penuh warna dan tawa.\"",
+    "🍿 \"Menonton film bersamamu adalah bioskop terbaik di dunia.\"",
+    "☕ \"Kamu seperti kopi di pagi hari, membuat semangatku menyala.\"",
+    "🍰 \"Kamu adalah kue favoritku yang selalu ingin kunikmati setiap hari.\"",
+    "🎈 \"Bersamamu, hatiku terasa melayang seperti balon di angkasa.\"",
+    "🕯️ \"Cahaya cintamu menerangi jalanku di kegelapan.\"",
+    "🔮 \"Aku bisa melihat masa depan kita yang indah bersamamu.\"",
+    "🎯 \"Kamu adalah tujuan akhir dari perjalanan cintaku.\"",
+    "🧩 \"Kamu adalah potongan puzzle yang melengkapi hidupku.\"",
+    "🎭 \"Setiap hari bersamamu adalah panggung sandiwara cinta.\"",
+    "📞 \"Suaramu adalah nada dering terindah di telingaku.\"",
+    "💪 \"Bersamamu, aku merasa bisa menghadapi apapun.\"",
+    "👑 \"Kamu adalah ratu di hatiku, dan aku akan selalu menjadi rajanya.\""
+];
+
+var puisiGrid = document.getElementById('puisiGrid');
+puisiList.forEach(function(puisi) {
+    var card = document.createElement('div');
+    card.className = 'puisi-card';
+    card.innerHTML = puisi;
+    card.addEventListener('click', function() { showToast("💖 Puisi ini teruntukmu! 💖"); });
+    puisiGrid.appendChild(card);
+});
+
+/* =============================================================
+   GALLERY
+============================================================= */
+var fotoPaths = [
+    "WhatsApp Image 2026-04-17 at 22.05.37.jpeg",
+    "WhatsApp Image 2026-04-17 at 22.10.51.jpeg",
+    "WhatsApp Image 2026-04-17 at 22.18.32 - Copy.jpeg",
+    "WhatsApp Image 2026-04-17 at 22.26.16.jpeg",
+    "WhatsApp Image 2026-04-17 at 22.24.52.jpeg",
+    "WhatsApp Image 2026-04-17 at 22.21.43.jpeg",
+    "WhatsApp Image 2026-04-26 at 20.36.20.jpeg",
+    "WhatsApp Image 2026-04-26 at 20.39.37.jpeg",
+    "WhatsApp Image 2026-04-26 at 20.42.26.jpeg",
+    "WhatsApp Image 2026-03-21 at 19.49.53.jpeg",
+    "WhatsApp Image 2026-03-22 at 13.04.39.jpeg",
+    "WhatsApp Image 2026-03-25 at 11.54.56.jpeg",
+    "WhatsApp Image 2026-03-25 at 19.53.01.jpeg",
+    "WhatsApp Image 2026-03-27 at 14.02.31.jpeg",
+    "WhatsApp Image 2026-03-27 at 17.06.17.jpeg",
+    "WhatsApp Image 2026-03-27 at 18.58.34.jpeg",
+    "WhatsApp Image 2026-04-10 at 19.02.25.jpeg",
+    "WhatsApp Image 2026-03-29 at 08.27.18 (1).jpeg",
+    "WhatsApp Image 2026-03-30 at 06.26.18.jpeg",
+    "WhatsApp Image 2026-04-03 at 22.04.15.jpeg",
+    "WhatsApp Image 2026-04-04 at 17.37.10.jpeg",
+    "WhatsApp Image 2026-04-04 at 17.49.45.jpeg",
+    "WhatsApp Image 2026-04-07 at 11.20.55.jpeg",
+    "WhatsApp Image 2026-03-25 at 11.54.56.jpeg",
+    "WhatsApp Image 2026-04-06 at 18.05.47.jpeg",
+    "WhatsApp Image 2026-04-10 at 18.56.58.jpeg",
+    "WhatsApp Image 2026-04-10 at 19.08.21.jpeg",
+    "WhatsApp Image 2026-04-11 at 08.30.20.jpeg",
+    "WhatsApp Image 2026-04-12 at 15.34.00.jpeg",
+    "WhatsApp Image 2026-04-12 at 15.38.55.jpeg",
+    "WhatsApp Image 2026-04-26 at 21.13.44.jpeg",
+    "WhatsApp Image 2026-04-12 at 15.41.28.jpeg",
+    "WhatsApp Image 2026-04-14 at 09.18.53.jpeg",
+    "WhatsApp Image 2026-04-14 at 19.46.50.jpeg",
+    "WhatsApp Image 2026-04-15 at 22.32.40.jpeg",
+    "WhatsApp Image 2026-04-17 at 17.22.29.jpeg",
+    "WhatsApp Image 2026-03-21 at 12.14.00.jpeg",
+    "WhatsApp Image 2026-03-05 at 06.54.44.jpeg",
+    "WhatsApp Image 2026-04-17 at 22.09.11.jpeg",
+    "WhatsApp Image 2026-03-05 at 06.56.55.jpeg"
+];
+
+var museumWall = document.getElementById('museumWall');
+fotoPaths.forEach(function(path, index) {
+    var frame = document.createElement('div');
+    frame.className = 'museum-frame';
+    frame.innerHTML =
+        '<div class="museum-inner">' +
+        '<img src="' + path + '" alt="Kenangan ' + (index+1) + '" onerror="this.src=\'https://picsum.photos/200/150?random=' + index + '\'">' +
+        '</div>' +
+        '<div class="museum-label">😊 Kenangan Indah ' + (index+1) + '</div>';
+    frame.addEventListener('click', function() { showToast("📸 Kenangan manis bersamamu!"); });
+    museumWall.appendChild(frame);
+});
+
+/* =============================================================
+   TIME CAPSULE
+============================================================= */
+var capsuleMessages = [
+    { icon: "💌", title: "Pertama Kali Kita Bertemu", text: "Saat pertama kali chat kamu, aku takut karena kamu sangat cuek. Tapi aku tidak tahu mengapa aku ingin mengenalmu.", date: "📅 Momen Tak Terlupakan" },
+    { icon: "😊", title: "Saat Kamu Tersenyum", text: "Senyuman pertama yang kamu berikan adalah senyuman termanis yang pernah kulihat.", date: "📅 Tersimpan di Hati" },
+    { icon: "🎵", title: "Lagu Favorite Kamu", text: "kamu suka dewa 19 kan? semenjak kamu suka lagu itu aku selalu play lagu itu jika waktu senggang, aku selalu teringat padamu. Melodi ini selamanya jadi lagu kita.", date: "📅 Soundtrack Cinta" },
+    { icon: "🌹", title: "Janji Pertama", text: "Janji kita untuk saling percaya dan mencintai adalah fondasi dari hubungan ini.", date: "📅 Janji Suci" },
+    { icon: "🌈", title: "Hari Pertama PDKT", text: "Hari pertama kita mulai mendekat adalah awal dari perjalanan indah ini.", date: "📅 Awal Yang Indah" },
+    { icon: "🎂", title: "Ulang Tahun Bersamamu", text: "Ulang tahunmu menjadi sangat spesial bagiku karena aku bisa bersamamu.", date: "📅 Momen Bahagia" },
+    { icon: "✈️", title: "Liburan Pertama", text: "Liburan pertama kita berdua adalah petualangan yang tak akan pernah kulupa nantinya.", date: "📅 Petualangan Cinta" },
+    { icon: "💍", title: "Mimpi Pernikahan", text: "Aku bermimpi suatu hari nanti aku akan mengucapkan akad dengan menyebut namamu.", date: "📅 Masa Depan Indah" },
+    { icon: "🏡", title: "Rumah Kita Nanti", text: "Aku membayangkan rumah kita nanti, tempat kita menghabiskan waktu bersama.", date: "📅 Mimpi Bersama" },
+    { icon: "👶", title: "Anak-Anak Kita", text: "Suatu hari nanti, kita akan memiliki anak-anak lucu yang mewarisi senyummu.", date: "📅 Generasi Cinta" }
+];
+
+var capsuleGrid = document.getElementById('capsuleGrid');
+capsuleMessages.forEach(function(msg) {
+    var el = document.createElement('div');
+    el.className = 'capsule-message';
+    el.innerHTML =
+        '<div class="msg-icon">' + msg.icon + '</div>' +
+        '<div class="msg-title">' + msg.title + '</div>' +
+        '<div class="msg-text">' + msg.text + '</div>' +
+        '<div class="msg-date">' + msg.date + '</div>';
+    el.addEventListener('click', function() { showToast("📦 " + msg.title); });
+    capsuleGrid.appendChild(el);
+});
+
+var futureLetterDiv = document.getElementById('futureLetter');
+futureLetterDiv.innerHTML =
+    '<i class="fas fa-hourglass-start"></i>' +
+    '<h4>🌹 Surat dari Masa Depan 🌹</h4>' +
+    '<p>"Sayangku, di tahun-tahun yang akan datang, aku ingin kita masih bersama. Tertawa, berbagi cerita, dan saling menguatkan. Aku berjanji akan selalu menjadi sandaranmu, tempatmu pulang, dan rumahmu."</p>' +
+    '<p style="margin-top: 8px;">Kita akan menghadapi semua rintangan bersama, karena cinta kita lebih kuat dari apapun.</p>' +
+    '<p style="margin-top: 8px; font-style: italic;">— Aku di masa depan, yang akan terus mencintaimu</p>' +
+    '<div class="year-marker">⌛ Dikapsulkan pada: ' + new Date().toLocaleDateString('id-ID') + ' ⌛</div>';
+
+/* =============================================================
+   PUZZLE — LOGIKA UTAMA (BERSIH, TANPA DUPLIKASI)
+============================================================= */
+var jawabanBenar = {
+    1: ["hati", "cinta", "perasaan", "kasih", "rasa", "sayang"],
+    2: ["janji", "sumpah", "komitmen", "masa depan", "waktu"],
+    3: ["26 dan 28", "28 dan 26", "26 & 28", "28 & 26", "26 28", "28 26", "26dan28", "28dan26"]
+};
+
+var puzzleSolved = { 1: false, 2: false, 3: false };
+
+function checkPuzzle(num) {
+    var input = document.getElementById('puzzle' + num + 'Input');
+    var statusDiv = document.getElementById('puzzle' + num + 'Status');
+    var cardDiv = document.getElementById('puzzle' + num + 'Card');
+
+    if (!input) return;
+
+    var jawaban = input.value.toLowerCase().trim();
+    if (!jawaban) {
+        showToast("💭 Masukkan jawaban dulu ya sayang!");
+        return;
+    }
+
+    if (puzzleSolved[num]) {
+        showToast("✨ Teka-teki " + num + " sudah berhasil sebelumnya!");
+        return;
+    }
+
+    var kunci = jawabanBenar[num];
+    var benar = false;
+    for (var i = 0; i < kunci.length; i++) {
+        if (jawaban === kunci[i] || jawaban.indexOf(kunci[i]) !== -1) {
+            benar = true;
+            break;
+        }
+    }
+
+    if (benar) {
+        puzzleSolved[num] = true;
+        input.disabled = true;
+        statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> <span>Berhasil! ✅</span>';
+        statusDiv.className = 'puzzle-status solved';
+        if (cardDiv) cardDiv.classList.add('solved');
+        showToast("🎉 Teka-teki " + num + " berhasil! 🎉");
+
+        // Cek apakah semua sudah terjawab
+        if (puzzleSolved[1] && puzzleSolved[2] && puzzleSolved[3]) {
+            var lockMsg = document.getElementById('puzzleLockMsg');
+            if (lockMsg) {
+                lockMsg.innerHTML = '<i class="fas fa-unlock-alt"></i> ✨ Selamat! Semua teka-teki berhasil! ✨';
+                lockMsg.style.color = "#ffd700";
+            }
+            var letterArea = document.getElementById('letterArea');
+            if (letterArea) {
+                letterArea.style.display = 'block';
+            }
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 300, spread: 100, colors: ['#d4b87a', '#c4a45a', '#ffd700'] });
+            }
+            showToast("💖 Surat cinta telah terbuka! 💖", 4000);
+            if (letterArea) {
+                setTimeout(function() {
+                    letterArea.scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            }
+        }
+    } else {
+        statusDiv.innerHTML = '<i class="fas fa-times-circle"></i> <span>Salah, coba lagi!</span>';
+        statusDiv.style.color = "#ff8888";
+        showToast("💭 Jawaban kurang tepat, coba lagi!");
+        setTimeout(function() {
+            if (!puzzleSolved[num]) {
+                statusDiv.innerHTML = '<i class="fas fa-lock"></i> <span>Belum terjawab</span>';
+                statusDiv.style.color = "#ffaa66";
+            }
+        }, 2000);
+    }
+}
+
+// Pasang event pada tombol jawab — SATU KALI saja
+document.getElementById('btn-puzzle-1').addEventListener('click', function(e) {
+    e.preventDefault();
+    checkPuzzle(1);
+});
+document.getElementById('btn-puzzle-2').addEventListener('click', function(e) {
+    e.preventDefault();
+    checkPuzzle(2);
+});
+document.getElementById('btn-puzzle-3').addEventListener('click', function(e) {
+    e.preventDefault();
+    checkPuzzle(3);
+});
+
+// Enter key di input
+['puzzle1Input', 'puzzle2Input', 'puzzle3Input'].forEach(function(id, idx) {
+    var el = document.getElementById(id);
+    if (el) {
+        el.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter' || e.keyCode === 13) {
+                checkPuzzle(idx + 1);
+            }
+        });
+    }
+});
+
+/* =============================================================
+   TOMBOL "TIDAK" — khusus HP tidak kabur keluar layar
+============================================================= */
+var isAccepted = false;
+
+var terimaBtn = document.getElementById('terimaBtn');
+var tidakBtn  = document.getElementById('tidakBtn');
+var lovecardMenuBtn    = document.getElementById('lovecardMenuBtn');
+var timecapsuleMenuBtn = document.getElementById('timecapsuleMenuBtn');
+
+if (terimaBtn) {
+    terimaBtn.addEventListener('click', function() {
+        if (!isAccepted) {
+            isAccepted = true;
+            showToast("❤️ Terima kasih sayang! Aku akan mencintaimu selamanya! ❤️", 4000);
+            if (typeof confetti !== 'undefined') {
+                confetti({ particleCount: 500, spread: 130, origin: { y: 0.6 }, colors: ['#d4b87a', '#c4a45a', '#e8d5c4', '#ffd700'] });
+                setTimeout(function() { confetti({ particleCount: 300, spread: 100, origin: { y: 0.4 } }); }, 300);
+                setTimeout(function() { confetti({ particleCount: 400, spread: 150, origin: { y: 0.7 } }); }, 600);
+            }
+            lovecardMenuBtn.classList.remove('hidden-menu');
+            lovecardMenuBtn.classList.add('visible-menu');
+            timecapsuleMenuBtn.classList.remove('hidden-menu');
+            timecapsuleMenuBtn.classList.add('visible-menu');
+            showToast("💑 Menu baru muncul! Klik 'Couple Card' dan 'Time Capsule' 💑");
+        }
+    });
+}
+
+var isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+
+function moveTidakRandom() {
+    if (!tidakBtn) return;
+
+    if (isMobile) {
+        // Di HP: hanya geser sedikit secara acak, tidak sampai keluar layar
+        var randX = (Math.random() - 0.5) * 60;
+        var randY = (Math.random() - 0.5) * 30;
+        tidakBtn.style.transform = 'translate(' + randX + 'px, ' + randY + 'px)';
+        // Reset setelah sebentar
+        setTimeout(function() {
+            tidakBtn.style.transform = 'translate(0, 0)';
+        }, 600);
+    } else {
+        // Di desktop: perilaku asli
+        var parent = document.querySelector('.action-buttons-letter');
+        if (!parent) return;
+        var btnRect   = tidakBtn.getBoundingClientRect();
+        var parentRect = parent.getBoundingClientRect();
+        var maxX = Math.max(0, parentRect.width - btnRect.width - 20);
+        var randomX = Math.random() * maxX;
+        var randomY = (Math.random() * 50) - 20;
+        tidakBtn.style.transform = 'translate(' + randomX + 'px, ' + randomY + 'px)';
+    }
+}
+
+if (tidakBtn) {
+    tidakBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        showToast("Tombol ini menghindar... hanya 'Iya' yang kutunggu 😘");
+        moveTidakRandom();
+    });
+    if (!isMobile) {
+        tidakBtn.addEventListener('mouseenter', moveTidakRandom);
+    }
+}
+
+/* =============================================================
+   MUSIC
+============================================================= */
+var getstartedPage = document.getElementById('getstartedPage');
+var mainContent    = document.getElementById('mainContent');
+var getStartedBtn  = document.getElementById('getStartedBtn');
+var bgMusic        = document.getElementById('bgMusic');
+var previewPlayBtn  = document.getElementById('previewPlayBtn');
+var previewPauseBtn = document.getElementById('previewPauseBtn');
+var musicPlaying  = false;
+var musicStarted  = false;
+
+function startMusic() {
+    if (!musicStarted) {
+        bgMusic.volume = 0.3;
+        bgMusic.play().then(function() {
+            musicStarted = true;
+            musicPlaying = true;
+            document.getElementById('musicStatus').innerHTML = "🎵 Bruno Mars";
+            previewPlayBtn.style.display = 'none';
+            previewPauseBtn.style.display = 'inline-block';
+        }).catch(function(err) {
+            console.log("Audio play error:", err);
+        });
+    }
+}
+
+function pauseMusic() {
+    bgMusic.pause();
+    musicPlaying = false;
+    document.getElementById('musicStatus').innerHTML = "🎵 Dijeda";
+    previewPlayBtn.style.display  = 'inline-block';
+    previewPauseBtn.style.display = 'none';
+}
+
+function resumeMusic() {
+    if (!musicPlaying) {
+        bgMusic.play().catch(function(e) { console.log("Play error:", e); });
+        musicPlaying = true;
+        document.getElementById('musicStatus').innerHTML = "🎵 Bruno Mars";
+        previewPlayBtn.style.display  = 'none';
+        previewPauseBtn.style.display = 'inline-block';
+    }
+}
+
+previewPlayBtn.onclick  = function() { musicPlaying ? pauseMusic() : startMusic(); };
+previewPauseBtn.onclick = function() { pauseMusic(); };
+
+getStartedBtn.addEventListener('click', function() {
+    getstartedPage.classList.add('hide');
+    mainContent.classList.add('show');
+    startMusic();
+    setInterval(createHeart, 1000);
+    showToast("🎨 Selamat datang di Museum of Love!");
+});
+
+document.getElementById('musicControlBtn').addEventListener('click', function() {
+    musicPlaying ? pauseMusic() : resumeMusic();
+});
+
+/* =============================================================
+   FLOATING HEARTS
+============================================================= */
+var heartEmojis = ['❤️', '🌸', '🌹', '💖', '✨', '🎨', '🏛️', '👑', '⌛'];
+function createHeart() {
+    var container = document.getElementById('floating-hearts-container');
+    var heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (Math.random() * 0.8 + 0.7) + 'rem';
+    heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+    container.appendChild(heart);
+    setTimeout(function() { heart.remove(); }, 8000);
+}
+
+/* =============================================================
+   TAB SWITCHING
+============================================================= */
+var allMenuBtns = document.querySelectorAll('.menu-btn');
+var panels = {
+    puisi:       document.getElementById('puisiPanel'),
+    foto:        document.getElementById('fotoPanel'),
+    surat:       document.getElementById('suratPanel'),
+    lovecard:    document.getElementById('lovecardPanel'),
+    timecapsule: document.getElementById('timecapsulePanel')
+};
+
+function switchTab(tabId) {
+    allMenuBtns.forEach(function(btn) {
+        if (btn.getAttribute('data-tab') === tabId && !btn.classList.contains('hidden-menu')) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+    Object.values(panels).forEach(function(p) { if (p) p.classList.remove('active-panel'); });
+    if (panels[tabId]) panels[tabId].classList.add('active-panel');
+}
+
+allMenuBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        if (btn.classList.contains('hidden-menu')) return;
+        switchTab(btn.getAttribute('data-tab'));
+    });
+});
+</script>
+</body>
+</html>
